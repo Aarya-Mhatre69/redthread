@@ -4,9 +4,9 @@
 
 ### Your tests passed. What does your app do differently now?
 
-[![Redthread: 74 tests pass, then the cloth tears where a permission check stopped running](docs/redthread.webp)](docs/redthread.mp4)
+[![Redthread: 74 tests pass, then the cloth tears where a permission check stopped running](docs/redthread.webp)](https://cdn.jsdelivr.net/gh/Aarya-Mhatre69/redthread@main/docs/redthread.mp4)
 
-**[Watch the 22-second film with sound](docs/redthread.mp4)** · [Try the demo](#try-it-in-a-minute) · [Use it on your project](#use-it-on-your-project)
+**[Watch the 22-second film with sound](https://cdn.jsdelivr.net/gh/Aarya-Mhatre69/redthread@main/docs/redthread.mp4)** · [Try the demo](#try-it-in-a-minute) · [Use it on your project](#use-it-on-your-project)
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-221f1a?style=flat-square) ![Works with pytest](https://img.shields.io/badge/works_with-pytest-221f1a?style=flat-square) ![Runs locally](https://img.shields.io/badge/runs-100%25_locally-221f1a?style=flat-square) [![MIT licence](https://img.shields.io/badge/licence-MIT-bf1722?style=flat-square)](LICENSE)
 
