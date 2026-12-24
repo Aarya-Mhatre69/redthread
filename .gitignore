@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+*.egg-info/
+build/
+dist/
+.venv/
+demo/shop/
+*.html
+!redthread/view/template.html
+.preview/
+.ref/

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+:root{--ground:#e9e3d6;--card:#fbf8f1;--ink:#221f1a;--soft:#4b453a;--line:#d8cfbd;--red:#bf1722;--ui:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--code:"Cascadia Code",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--ground);color:var(--ink);font:15px/1.45 var(--ui)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--ink);stroke-width:1.5}#lines circle{fill:var(--ink)}
+header{position:fixed;left:48px;top:30px;pointer-events:none;transition:opacity .3s}.reading header{opacity:0}
+h1{font-size:46px;line-height:1.06;font-weight:600;letter-spacing:-.025em}
+h1 span{display:block}h1 .red{color:var(--red)}
+header p{font-size:16px;margin-top:10px;color:var(--soft)}header p span{display:block}header p .warn{color:var(--ink);font-weight:600}
+.tag{position:fixed;left:0;top:0;background:var(--card);padding:10px 15px 11px;border-radius:4px;box-shadow:0 8px 24px #4a3a2030;white-space:nowrap;will-change:transform}
+.tag:hover{background:#fff}
+.tag code,#panel h2{font:600 16px var(--code)}
+.tag span{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+#dock{position:fixed;left:48px;bottom:26px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:4px;padding:10px 16px;box-shadow:0 8px 24px #4a3a2026}
+#dock button{color:var(--soft);padding:4px 2px}#dock button[aria-pressed=true]{color:var(--ink);font-weight:600}
+input[type=range]{width:190px;height:24px;accent-color:var(--red);cursor:pointer}
+#more{position:fixed;right:28px;bottom:32px;background:var(--card);border-radius:4px;padding:8px 14px;box-shadow:0 8px 24px #4a3a2026}
+#more:hover{background:#fff}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#fbf8f1;padding:7px 11px;border-radius:4px;font-size:13px;max-width:380px;opacity:0;transition:opacity .12s;overflow-wrap:anywhere}
+#tip code{font:600 13px var(--code)}#tip i{display:block;font-style:normal;color:#cfc6b4}
+#panel{position:fixed;right:0;top:0;bottom:0;width:min(500px,100vw);background:var(--card);padding:28px 30px 40px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;box-shadow:-12px 0 40px #4a3a2026}
+#panel.open{transform:none;visibility:visible}
+#panel h2{font-size:21px;padding-right:44px;overflow-wrap:anywhere}#panel h3{font-size:15px;font-weight:600;margin:26px 0 8px}
+#panel .big{font-size:19px;line-height:1.35;margin-top:8px}#panel .where{font:13px var(--code);color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+#close{position:absolute;right:20px;top:20px;width:40px;height:40px;font-size:24px;text-align:center}
+pre{font:12.5px/1.6 var(--code);background:#f1ebde;border-radius:4px;padding:10px 0;overflow:auto;max-height:340px}
+#panel pre+.where{margin-top:18px!important}pre div{padding:0 12px 0 30px;text-indent:-18px;white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:12px}summary{cursor:pointer;margin-bottom:12px}pre .del{background:#f3c9c6;color:#7a0d15}pre .add{background:#dfe5cf;color:#2f3d12}
+#panel ul{list-style:none;padding:0}#panel li{font:13px/1.5 var(--code);padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;display:flex;gap:14px;justify-content:space-between}
+#panel li b{white-space:nowrap;font-weight:600;color:var(--red)}
+#panel li button{font:inherit;padding:4px 0;width:100%;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a89c84}
+@media(max-width:760px){header{left:20px;top:18px;right:20px}h1{font-size:32px}header p{font-size:14px}#dock{left:20px;right:20px;bottom:18px;justify-content:space-between}#dock input{flex:1;width:60px}#more{right:20px;bottom:84px}.tag{padding:7px 10px}.tag code{font-size:13px}.tag span{font-size:12px}#panel{top:auto;height:62vh;width:100%;transform:translateY(105%)}}
+@media(prefers-reduced-motion:reduce){#panel,header{transition:none}}
+</style>
+</head>
+<body>
+<svg id="lines" aria-hidden="true"></svg>
+<header><h1 id="title"></h1><p id="legend"></p></header>
+<div id="tags"></div>
+<div id="dock"><button id="b0">Before</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Move between before and after the change"><button id="b1">After</button></div>
+<button id="more"></button>
+<aside id="panel" aria-label="Details" tabindex="-1"></aside>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "redthread-view",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=../redthread/view/viewer.js"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}
